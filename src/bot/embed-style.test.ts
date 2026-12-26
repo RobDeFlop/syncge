@@ -23,7 +23,7 @@ test("cards carry the tone colour, icon and shared footer", () => {
   expect(embedCard({ tone: "error", title: "Failed", description: "" })).toEqual({
     color: 0xed4245,
     title: "❌ Failed",
-    footer: { text: "7TV Discord Sync" },
+    footer: { text: "Syncge" },
   });
   expect(embedCard({ tone: "neutral", title: "Cancelled" }).title).toBe("Cancelled");
 });

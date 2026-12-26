@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "agent-a8fb491c48f7f404a",
+      "name": "syncge",
       "dependencies": {
         "discord.js": "^14.28.1",
         "drizzle-orm": "^0.45.4",

@@ -4,9 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 run_id="$(date +%s)-$$-$RANDOM"
-project="sync-test-$run_id"
+project="syncge-test-$run_id"
 export BOT_VERSION="0.0.0-test.$run_id" DISCORD_TOKEN=invalid-test-token POSTGRES_PASSWORD=test-only
-repository=ghcr.io/robdeflop/7tv-discord-sync
+repository=ghcr.io/robdeflop/syncge
 image="$repository:$BOT_VERSION"
 bundled() { docker compose -p "$project" -f install/compose.yaml "$@"; }
 external() { docker compose -p "$project-external" -f install/compose.external.yaml "$@"; }

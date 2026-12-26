@@ -4,4 +4,4 @@ Commands and automatic syncs share one Server lock and session so that successfu
 
 The scheduler uses one concurrency limit for all triggers. It releases the Server lock during backoff and keeps the waiting replies attached to the retry. The bot handles private reply edits and log delivery; core retains a bounded latest summary for `/status` until restart. This avoids coupling reconciliation to an interaction token or storing those tokens alongside Server state.
 
-See [#33](https://github.com/RobDeFlop/7tv-discord-sync/issues/33), [#39](https://github.com/RobDeFlop/7tv-discord-sync/issues/39), and [#40](https://github.com/RobDeFlop/7tv-discord-sync/issues/40).
+See [#33](https://github.com/RobDeFlop/syncge/issues/33), [#39](https://github.com/RobDeFlop/syncge/issues/39), and [#40](https://github.com/RobDeFlop/syncge/issues/40).

@@ -20,7 +20,7 @@ export interface EmbedCard {
 export const EMBED_MAX_TOTAL = 6000;
 export const EMBED_MAX_DESCRIPTION = 4096;
 const MAX_TITLE = 256;
-const FOOTER = "7TV Discord Sync";
+const FOOTER = "Syncge";
 const BAR_WIDTH = 10;
 const COLORS: Record<EmbedTone, number> = {
   success: 0x3ba55d,

@@ -1,4 +1,4 @@
-# Working on 7TV Discord Sync
+# Working on Syncge
 
 This file is the authority for repository-wide contributor and agent rules. Instructions below are mandatory unless marked **prefer**. Tool-specific instruction files link here; add a directory guide only for a verified local exception, and link it from here.
 

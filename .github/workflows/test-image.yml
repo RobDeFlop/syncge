@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE: ghcr.io/robdeflop/7tv-discord-sync
+  IMAGE: ghcr.io/robdeflop/syncge
 
 jobs:
   test-image:

@@ -511,7 +511,7 @@ describe("feedback routing", () => {
         color: 0xed4245,
         title: "❌ Couldn't complete that",
         description: expect.stringContaining("Manage Expressions"),
-        footer: { text: "7TV Discord Sync" },
+        footer: { text: "Syncge" },
         timestamp: expect.any(String),
       },
     ]);

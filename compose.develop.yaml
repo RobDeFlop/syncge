@@ -1,4 +1,4 @@
-name: 7tv-discord-sync-dev
+name: syncge-dev
 
 services:
   bot:
