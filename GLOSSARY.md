@@ -1,4 +1,4 @@
-# 7TV Discord Sync
+# Syncge
 
 Keeps a Discord server's emojis continuously in sync with emotes from 7TV. Sync is one-way: 7TV → Discord.
 

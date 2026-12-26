@@ -1,6 +1,6 @@
-# 7tv-discord-sync
+# Syncge
 
-A Discord bot that keeps your server's emojis in sync with emotes from [7TV](https://7tv.app).
+Syncge is an open-source Discord bot that keeps your server's emojis in sync with emotes from [7TV](https://7tv.app). You can host it yourself.
 
 Point it at a 7TV user and their active emote set shows up as Discord emojis. When they add, remove or switch sets, the bot follows. You can also import single emotes by link or search, and fill leftover slots with trending emotes. Emojis you uploaded yourself are never touched.
 
@@ -32,7 +32,9 @@ Sync is one-way, from 7TV to Discord. The terms used here (Source Set, Requested
 
 The recommended install is Docker Compose with a published image. You don't need Bun or a clone.
 
-Start at the [container package page](https://github.com/users/RobDeFlop/packages/container/package/7tv-discord-sync). Its description explains how to copy the [operator install guide](install/README.md), Compose files and example environment from the release image without logging in. You can use bundled PostgreSQL (default) or your existing database.
+Already running `7tv-discord-sync`? [Upgrade your existing installation](install/README.md#upgrade-from-7tv-discord-sync) to keep your bot and database.
+
+Start at the [Syncge container package page](https://github.com/users/RobDeFlop/packages/container/package/syncge). Its description explains how to copy the [operator install guide](install/README.md), Compose files and example environment from the release image without logging in. You can use bundled PostgreSQL (default) or your existing database.
 
 Once the bot is running and invited, set it up in Discord:
 
@@ -119,14 +121,14 @@ Removing the bot from a Server deletes that Server's stored data; the emojis sta
 ### 1. Get the code
 
 ```sh
-git clone https://github.com/RobDeFlop/7tv-discord-sync.git
-cd 7tv-discord-sync
+git clone https://github.com/RobDeFlop/syncge.git
+cd syncge
 bun install
 ```
 
 ### 2. Create the Discord bot
 
-1. Open the [Discord developer portal](https://discord.com/developers/applications) and click **New Application**.
+1. Open the [Discord developer portal](https://discord.com/developers/applications) and click **New Application**. Name it **Syncge**.
 2. Open the **Bot** tab, click **Reset Token** and copy the token. Keep it secret.
 3. No privileged intents are needed. Leave Message Content, Server Members and Presence off.
 
@@ -184,6 +186,8 @@ Maintainers: see [Publishing the GHCR image](docs/publishing.md) for the release
 
 ### Run the development bot in Docker
 
+If you already use the `7tv-discord-sync-dev` project, keep `COMPOSE_PROJECT_NAME=7tv-discord-sync-dev` in `.env.develop` to reuse its database volume. New projects default to `syncge-dev`.
+
 Create a private `.env.develop` in the repo root and set `DEV_DISCORD_TOKEN` to the token for a separate Discord application invited to a test server. Don't use the production bot's token. Git ignores `.env.develop`. You can also set `LOG_LEVEL` there.
 
 ```sh
@@ -211,16 +215,16 @@ Run `docker compose stop postgres` to stop the development database without dele
 The store tests ignore `DATABASE_URL`. They migrate the database and delete test rows, so run them against a separate disposable instance (Bash):
 
 ```sh
-docker run --rm -d --name 7tv-sync-test-db -e POSTGRES_PASSWORD=test-only -p 127.0.0.1:55432:5432 postgres:18
+docker run --rm -d --name syncge-test-db -e POSTGRES_PASSWORD=test-only -p 127.0.0.1:55432:5432 postgres:18
 # Wait until pg_isready reports that PostgreSQL is accepting connections over TCP.
-docker exec 7tv-sync-test-db pg_isready -h 127.0.0.1 -U postgres
+docker exec syncge-test-db pg_isready -h 127.0.0.1 -U postgres
 TEST_DATABASE_URL=postgres://postgres:test-only@127.0.0.1:55432/postgres bun test --timeout 30000
-docker stop 7tv-sync-test-db
+docker stop syncge-test-db
 ```
 
 ## Contributing
 
-Specs, requests and progress are tracked in [GitHub Issues](https://github.com/RobDeFlop/7tv-discord-sync/issues). Contributor and agent rules, including architecture and TypeScript standards, are in [AGENTS.md](AGENTS.md) and [CODING_STANDARDS.md](CODING_STANDARDS.md); architectural decisions are under [`docs/adr/`](docs/adr/).
+Specs, requests and progress are tracked in [GitHub Issues](https://github.com/RobDeFlop/syncge/issues). Contributor and agent rules, including architecture and TypeScript standards, are in [AGENTS.md](AGENTS.md) and [CODING_STANDARDS.md](CODING_STANDARDS.md); architectural decisions are under [`docs/adr/`](docs/adr/).
 
 ## License
 

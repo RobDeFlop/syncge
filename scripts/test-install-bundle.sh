@@ -2,7 +2,7 @@
 # Check a locally built release candidate as an operator without a checkout.
 set -euo pipefail
 version=${1:?Pass the version of a locally tagged image, without v}
-release="ghcr.io/robdeflop/7tv-discord-sync:$version"
+release="ghcr.io/robdeflop/syncge:$version"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir "$work/client" "$work/install"
@@ -11,6 +11,7 @@ unset DOCKER_CONTEXT
 export DOCKER_HOST="$host" DOCKER_CONFIG="$work/client"
 cd "$work/install"
 
+[[ $(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.title"}}' "$release" | tr -d '\r') == Syncge ]]
 description=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.description"}}' "$release")
 for instruction in "docker create $release" 'docker cp "$cid:/install/." .' 'docker rm "$cid"' 'README.md'; do
   if [[ $description != *"$instruction"* ]]; then
@@ -27,6 +28,7 @@ docker rm "$cid" >/dev/null
 trap 'rm -rf "$work"' EXIT
 
 test -s README.md
+grep -q '^# Run Syncge with Docker Compose' README.md
 for key in DISCORD_TOKEN POSTGRES_PASSWORD DATABASE_URL; do
   tr -d '\r' < .example.env | grep -Fxq "$key="
 done

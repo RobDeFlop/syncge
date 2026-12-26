@@ -1,5 +1,5 @@
 {
-  "name": "7tv-discord-sync",
+  "name": "syncge",
   "main": "src/index.ts",
   "type": "module",
   "private": true,

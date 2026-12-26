@@ -1,10 +1,20 @@
-# Run 7tv-discord-sync with Docker Compose
+# Run Syncge with Docker Compose
 
 Use Docker with Compose on Linux/AMD64 (or Docker Desktop in Linux containers mode). You don't need Bun. Choose **one** database option below; both run a single bot.
 
-## Prepare the bot and its configuration
+## Upgrade from 7tv-discord-sync
 
-1. Create an application in the [Discord developer portal](https://discord.com/developers/applications). Under **Bot**, choose **Reset Token** and copy the token. Leave privileged intents off.
+Keep your installation directory, Compose project name, `.env` and database. Do not start a second bot or remove the database volume.
+
+1. In the Compose file you use, replace `ghcr.io/robdeflop/7tv-discord-sync` with `ghcr.io/robdeflop/syncge`. Leave the version expression after the colon unchanged.
+2. In `.env`, set `BOT_VERSION` to a version published under the new image name, without `v`.
+3. Run the same `up -d` command as before.
+
+The bot's embed footer now reads **Syncge**. To change the name you see in Discord, edit the existing application's name and bot username in the [developer portal](https://discord.com/developers/applications). You do not need to reset the token or invite the bot again.
+
+## Prepare a new bot and its configuration
+
+1. Create an application named **Syncge** in the [Discord developer portal](https://discord.com/developers/applications). Under **Bot**, choose **Reset Token** and copy the token. Leave privileged intents off.
 2. Copy the **Application ID** from **General Information**. Replace `YOUR_APPLICATION_ID` in the following URL and open it to invite the bot:
 
    ```text
@@ -13,7 +23,7 @@ Use Docker with Compose on Linux/AMD64 (or Docker Desktop in Linux containers mo
 
    The bot needs **Manage Expressions** and, in its log channel, **View Channel**, **Send Messages** and **Embed Links**.
 3. In an installation directory you control, create `.env` with owner-only access **before** entering credentials. On Linux/macOS run `if [ -e .env ]; then chmod 600 .env; else install -m 600 .example.env .env; fi`. This preserves an existing configuration. On Windows, use a directory restricted to your account and restrict access to the file before editing. Never share or commit `.env`. Do not share the output of `docker compose config` or `docker inspect`: both can show credentials. Use `docker compose config --quiet` to validate without printing the configuration.
-4. Set `DISCORD_TOKEN` in `.env`. When you copy these files from a release image, `BOT_VERSION` is already set to that exact release; leave it unchanged. If using files from the source checkout instead, set `BOT_VERSION` to the desired published version without `v` (for example `1.1.0-beta.1`), never `latest`.
+4. Set `DISCORD_TOKEN` in `.env`. When you copy these files from a release image, `BOT_VERSION` is already set to that exact release; leave it unchanged. If using files from the source checkout instead, set `BOT_VERSION` to the desired published version without `v` from the [Syncge package](https://github.com/users/RobDeFlop/packages/container/package/syncge), never `latest`.
 
 ## Option 1: Bundled PostgreSQL (default)
 

@@ -120,7 +120,7 @@ test("a sync card groups changes by kind and fits a large sync within Discord's 
     color: 0xf0b232,
     title: "⚠️ Sync finished with warnings",
     description: "**303** emoji changes.\n\nBig was skipped.",
-    footer: { text: "7TV Discord Sync" },
+    footer: { text: "Syncge" },
   });
   expect(embed?.fields?.map(({ name }) => name)).toEqual([
     "➕ Added (300)",
